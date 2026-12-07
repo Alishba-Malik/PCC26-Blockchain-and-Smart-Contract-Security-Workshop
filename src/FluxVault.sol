@@ -62,7 +62,7 @@ contract FluxVault {
         assets = convertToAssets(shares);
         balanceOf[msg.sender] -= shares;
         totalSupply -= shares;
-        (bool ok, ) = payable(msg.sender).call{value: assets}("");
+        (bool ok,) = payable(msg.sender).call{value: assets}("");
         require(ok, "ETH transfer failed");
         emit Withdraw(msg.sender, assets, shares);
         emit Transfer(msg.sender, address(0), shares);

@@ -1,0 +1,37 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_457_FluxVault {
+label = "FluxVault"
+"457_convertToAssets(uint256)" [label="convertToAssets(uint256)"]
+"457_flashLoan(uint256)" [label="flashLoan(uint256)"]
+"457_receive()" [label="receive()"]
+"457_totalAssets()" [label="totalAssets()"]
+"457_transfer(address,uint256)" [label="transfer(address,uint256)"]
+"457_convertToShares(uint256)" [label="convertToShares(uint256)"]
+"457_withdraw(uint256)" [label="withdraw(uint256)"]
+"457_deposit()" [label="deposit()"]
+"457_convertToShares(uint256)" -> "457_totalAssets()"
+"457_withdraw(uint256)" -> "457_convertToAssets(uint256)"
+"457_convertToAssets(uint256)" -> "457_totalAssets()"
+"457_deposit()" -> "457_nonReentrant()"
+"457_deposit()" -> "457_totalAssets()"
+"457_withdraw(uint256)" -> "457_nonReentrant()"
+}subgraph cluster_9_IFlashBorrower {
+label = "IFlashBorrower"
+"9_onFlashLoan(uint256,uint256)" [label="onFlashLoan(uint256,uint256)"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"balance(address)" 
+"require(bool,string)" 
+"457_convertToShares(uint256)" -> "require(bool,string)"
+"457_withdraw(uint256)" -> "require(bool,string)"
+"457_flashLoan(uint256)" -> "require(bool,string)"
+"457_transfer(address,uint256)" -> "require(bool,string)"
+"457_flashLoan(uint256)" -> "balance(address)"
+"457_totalAssets()" -> "balance(address)"
+"457_deposit()" -> "require(bool,string)"
+}"457_flashLoan(uint256)" -> "9_onFlashLoan(uint256,uint256)"subgraph cluster_toplevel {
+label = "[Top Level]"
+}
+}

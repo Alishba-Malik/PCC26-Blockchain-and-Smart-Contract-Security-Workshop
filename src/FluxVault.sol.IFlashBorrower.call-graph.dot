@@ -1,0 +1,12 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_9_IFlashBorrower {
+label = "IFlashBorrower"
+"9_onFlashLoan(uint256,uint256)" [label="onFlashLoan(uint256,uint256)"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+}subgraph cluster_toplevel {
+label = "[Top Level]"
+}
+}

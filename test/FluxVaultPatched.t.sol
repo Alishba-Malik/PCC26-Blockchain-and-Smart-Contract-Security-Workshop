@@ -5,8 +5,15 @@ import {FluxVaultPatched, IFlashBorrower} from "src/FluxVaultPatched.sol";
 
 contract PatchedAttack is IFlashBorrower {
     FluxVaultPatched immutable vault;
-    constructor(FluxVaultPatched _vault) { vault = _vault; }
-    function attack() external { vault.flashLoan(99 ether); }
+
+    constructor(FluxVaultPatched _vault) {
+        vault = _vault;
+    }
+
+    function attack() external {
+        vault.flashLoan(99 ether);
+    }
+
     function onFlashLoan(uint256, uint256) external payable {
         require(msg.sender == address(vault));
         vault.deposit{value: 1 ether}();
